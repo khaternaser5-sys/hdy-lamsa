@@ -47,6 +47,7 @@ function openPage(){
   if(pw.value.trim()==='demo'){
     document.getElementById('lock').className='hidden';
     document.getElementById('page').className='';
+    var a=document.getElementById('song'); if(a){a.volume=.55; var pr=a.play(); if(pr&&pr.catch) pr.catch(function(){});}
   } else {
     pw.value='';
     pw.placeholder='كلمة السر غلط، جربي تاني';
@@ -55,5 +56,6 @@ function openPage(){
 go.addEventListener('click',openPage);
 pw.addEventListener('keydown',function(e){if(e.key==='Enter')openPage();});
 </script>
+<audio id="song" src="song.mp3" loop preload="auto"></audio>
 </body>
 </html>
