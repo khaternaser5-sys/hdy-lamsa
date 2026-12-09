@@ -8,70 +8,69 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           mkdir -p img
-          curl -sSL --retry 3 -A "Mozilla/5.0" -e "https://www.pinterest.com/" "https://i.pinimg.com/originals/3e/e7/b2/3ee7b259ebe35e9ad1abb1e556e0d692.jpg" -o img/01.jpg
-          if ! command -v convert >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick; fi
-          convert img/01.jpg -resize 760x1013^ -gravity north -extent 760x1013 -strip -quality 82 img/01.jpg
+          for i in 01 02 03 04 05 06 07 08 09 10 11 12; do curl -sSL --retry 3 "https://khaternaser5-sys.github.io/hdy-candle/img/$i.jpg" -o "img/$i.jpg"; done
+          ls -l img | head
           cat > index.html <<'HTMLEOF'
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>لمسة</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;padding:34px 18px 44px;font-family:"SF Arabic","Geeza Pro","Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;color:#4a2c33;background:radial-gradient(120% 80% at 50% 0%,#ffe6ee 0%,#fff6f3 55%,#ffffff 100%);display:flex;flex-direction:column;align-items:center;text-align:center}
-.hidden{display:none}
-.badge{display:inline-block;padding:7px 16px;border-radius:999px;background:#fff;color:#a4566b;font-size:14px;box-shadow:0 6px 18px rgba(196,110,134,.16);margin-bottom:18px}
-h1{margin:0 0 10px;font-size:44px;font-weight:900;letter-spacing:-1px}
-h1.big{font-size:34px;line-height:1.35;margin-bottom:18px}
-.sub{margin:0 0 22px;color:#8a6a72;font-size:16px}
-input{width:100%;max-width:320px;padding:16px 18px;border-radius:18px;border:1.5px solid #f2cbd6;background:#fff;font-size:17px;text-align:center;outline:none;color:#4a2c33}
-input:focus{border-color:#e98ba4;box-shadow:0 0 0 4px rgba(233,139,164,.16)}
-button{margin-top:14px;width:100%;max-width:320px;padding:16px;border:0;border-radius:18px;font-size:18px;font-weight:800;color:#fff;background:linear-gradient(135deg,#ef97ad,#e2718f);box-shadow:0 12px 26px rgba(226,113,143,.35);cursor:pointer}
-.hint{margin:16px 0 0;font-size:13px;color:#b08a93}
-.kicker{margin:0 0 6px;font-size:15px;color:#a4566b;font-weight:700}
-.photo{margin:6px 0 20px;width:100%;max-width:330px;border-radius:26px;overflow:hidden;box-shadow:0 22px 44px rgba(180,110,130,.28);border:6px solid #fff}
-.photo img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
-.msg{margin:0 0 10px;font-size:19px;font-weight:800;line-height:1.7}
-.msg2{margin:0 0 26px;font-size:16px;color:#8a6a72;line-height:1.9}
-.foot{margin:0;font-size:13px;color:#b08a93}
-</style>
-</head>
-<body>
-<section id="lock">
-  <div class="badge">هدية صغيرة</div>
-  <h1>لمسة</h1>
-  <p class="sub">اكتبي كلمة السر عشان تفتحي اللمسة</p>
-  <input id="pw" type="password" autocomplete="off" aria-label="كلمة السر">
-  <button id="go">افتحي</button>
-  <p class="hint">كلمة السر للتجربة: demo</p>
-</section>
-<section id="page" class="hidden">
-  <p class="kicker">هدية باسم نور</p>
-  <h1 class="big">لمسة واحدة تكفي</h1>
-  <figure class="photo"><img src="img/01.jpg" alt="صورة"></figure>
-  <p class="msg">كل حاجة حلوة في يومي بتبدأ بلمسة منك.</p>
-  <p class="msg2">عملتلك المكان ده عشان تلاقي فيه لمستك في أي وقت تحبي ترجعي له.</p>
-  <p class="foot">هدية باسمها</p>
-</section>
-<script>
-var pw=document.getElementById('pw'),go=document.getElementById('go');
-function openPage(){
-  if(pw.value.trim()==='demo'){
-    document.getElementById('lock').className='hidden';
-    document.getElementById('page').className='';
-  } else {
-    pw.value='';
-    pw.placeholder='كلمة السر غلط، جربي تاني';
-  }
-}
-go.addEventListener('click',openPage);
-pw.addEventListener('keydown',function(e){if(e.key==='Enter')openPage();});
-</script>
-</body>
-</html>
-HTMLEOF
+          <!doctype html>
+          <html lang="ar" dir="rtl">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+          <title>لمسة</title>
+          <style>
+          *{box-sizing:border-box}
+          body{margin:0;min-height:100vh;padding:34px 18px 44px;font-family:"SF Arabic","Geeza Pro","Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;color:#4a2c33;background:radial-gradient(120% 80% at 50% 0%,#ffe6ee 0%,#fff6f3 55%,#ffffff 100%);display:flex;flex-direction:column;align-items:center;text-align:center}
+          .hidden{display:none}
+          .badge{display:inline-block;padding:7px 16px;border-radius:999px;background:#fff;color:#a4566b;font-size:14px;box-shadow:0 6px 18px rgba(196,110,134,.16);margin-bottom:18px}
+          h1{margin:0 0 10px;font-size:44px;font-weight:900;letter-spacing:-1px}
+          h1.big{font-size:34px;line-height:1.35;margin-bottom:18px}
+          .sub{margin:0 0 22px;color:#8a6a72;font-size:16px}
+          input{width:100%;max-width:320px;padding:16px 18px;border-radius:18px;border:1.5px solid #f2cbd6;background:#fff;font-size:17px;text-align:center;outline:none;color:#4a2c33}
+          input:focus{border-color:#e98ba4;box-shadow:0 0 0 4px rgba(233,139,164,.16)}
+          button{margin-top:14px;width:100%;max-width:320px;padding:16px;border:0;border-radius:18px;font-size:18px;font-weight:800;color:#fff;background:linear-gradient(135deg,#ef97ad,#e2718f);box-shadow:0 12px 26px rgba(226,113,143,.35);cursor:pointer}
+          .hint{margin:16px 0 0;font-size:13px;color:#b08a93}
+          .kicker{margin:0 0 6px;font-size:15px;color:#a4566b;font-weight:700}
+          .photo{margin:6px 0 20px;width:100%;max-width:330px;border-radius:26px;overflow:hidden;box-shadow:0 22px 44px rgba(180,110,130,.28);border:6px solid #fff}
+          .photo img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+          .msg{margin:0 0 10px;font-size:19px;font-weight:800;line-height:1.7}
+          .msg2{margin:0 0 26px;font-size:16px;color:#8a6a72;line-height:1.9}
+          .foot{margin:0;font-size:13px;color:#b08a93}
+          </style>
+          </head>
+          <body>
+          <section id="lock">
+            <div class="badge">هدية صغيرة</div>
+            <h1>لمسة</h1>
+            <p class="sub">اكتبي كلمة السر عشان تفتحي اللمسة</p>
+            <input id="pw" type="password" autocomplete="off" aria-label="كلمة السر">
+            <button id="go">افتحي</button>
+            <p class="hint">كلمة السر للتجربة: demo</p>
+          </section>
+          <section id="page" class="hidden">
+            <p class="kicker">هدية باسم نور</p>
+            <h1 class="big">لمسة واحدة تكفي</h1>
+            <figure class="photo"><img src="img/01.jpg" alt="صورة"></figure>
+            <p class="msg">كل حاجة حلوة في يومي بتبدأ بلمسة منك.</p>
+            <p class="msg2">عملتلك المكان ده عشان تلاقي فيه لمستك في أي وقت تحبي ترجعي له.</p>
+            <p class="foot">هدية باسمها</p>
+          </section>
+          <script>
+          var pw=document.getElementById('pw'),go=document.getElementById('go');
+          function openPage(){
+            if(pw.value.trim()==='demo'){
+              document.getElementById('lock').className='hidden';
+              document.getElementById('page').className='';
+            } else {
+              pw.value='';
+              pw.placeholder='كلمة السر غلط، جربي تاني';
+            }
+          }
+          go.addEventListener('click',openPage);
+          pw.addEventListener('keydown',function(e){if(e.key==='Enter')openPage();});
+          </script>
+          </body>
+          </html>
+          HTMLEOF
           ls -l img index.html
           git config user.name bot
           git config user.email bot@example.com
