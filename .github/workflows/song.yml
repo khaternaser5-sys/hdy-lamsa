@@ -1,0 +1,19 @@
+name: song
+on: workflow_dispatch
+permissions: {contents: write}
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sL -o /tmp/app.js "https://khaternaser5-sys.github.io/hdy-nahal/app.js?v=3"
+          ls -l /tmp/app.js
+          echo 'aW1wb3J0IHJlLCBiYXNlNjQsIGlvLCBvcwpqcyA9IGlvLm9wZW4oJy90bXAvYXBwLmpzJywgZW5jb2Rpbmc9J3V0Zi04JywgZXJyb3JzPSdpZ25vcmUnKS5yZWFkKCkKbSA9IHJlLnNlYXJjaChyJ1NVUXpbQS1aYS16MC05Ky9dezUwMDAsfT17MCwyfScsIGpzKQppZiBub3QgbToKICAgIHByaW50KCdOTyBBVURJTyBJTiBCVU5ETEUnKTsgcmFpc2UgU3lzdGVtRXhpdCgxKQp4ID0gbS5ncm91cCgwKTsgeCArPSAnPScgKiAoLWxlbih4KSAlIDQpCmlvLm9wZW4oJ3NvbmcubXAzJywgJ3diJykud3JpdGUoYmFzZTY0LmI2NGRlY29kZSh4KSkKcHJpbnQoJ3NvbmcgYnl0ZXMnLCBvcy5wYXRoLmdldHNpemUoJ3NvbmcubXAzJykpCnAgPSAnaW5kZXguaHRtbCcKcyA9IGlvLm9wZW4ocCwgZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpCmlmICdzb25nLm1wMycgbm90IGluIHM6CiAgICBzID0gcy5yZXBsYWNlKCJkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgncGFnZScpLmNsYXNzTmFtZT0nJzsiLCAiZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3BhZ2UnKS5jbGFzc05hbWU9Jyc7XG4gICAgdmFyIGE9ZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3NvbmcnKTsgaWYoYSl7YS52b2x1bWU9LjU1OyB2YXIgcHI9YS5wbGF5KCk7IGlmKHByJiZwci5jYXRjaCkgcHIuY2F0Y2goZnVuY3Rpb24oKXt9KTt9IiwgMSkKICAgIHMgPSBzLnJlcGxhY2UoJzwvYm9keT4nLCAnPGF1ZGlvIGlkPSJzb25nIiBzcmM9InNvbmcubXAzIiBsb29wIHByZWxvYWQ9ImF1dG8iPjwvYXVkaW8+XG48L2JvZHk+JywgMSkKaW8ub3BlbihwLCAndycsIGVuY29kaW5nPSd1dGYtOCcpLndyaXRlKHMpCnByaW50KCdpbiBwYWdlJywgJ3NvbmcubXAzJyBpbiBzKQo=' | base64 -d > /tmp/s.py
+          python3 /tmp/s.py
+          grep -c 'song.mp3' index.html || true
+          git config user.name bot
+          git config user.email bot@example.com
+          git add -A
+          git commit -m song || true
+          git push
