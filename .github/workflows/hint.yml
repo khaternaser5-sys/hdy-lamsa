@@ -1,0 +1,17 @@
+name: hint
+on: workflow_dispatch
+permissions: {contents: write}
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo 'aW1wb3J0IGlvCnAgPSAnaW5kZXguaHRtbCcKcyA9IGlvLm9wZW4ocCwgZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpCm9sZCA9ICcuaGludHttYXJnaW46MTZweCAwIDA7Zm9udC1zaXplOjEzcHg7Y29sb3I6I2IwOGE5M30nCm5ldyA9ICcuaGludHttYXJnaW46MjBweCAwIDA7Zm9udC1zaXplOjE1cHg7Zm9udC13ZWlnaHQ6ODAwO2NvbG9yOiM4YTNkNTI7YmFja2dyb3VuZDojZmZmO2JvcmRlcjoxLjVweCBkYXNoZWQgI2U2YTliYjtib3JkZXItcmFkaXVzOjE0cHg7cGFkZGluZzoxMHB4IDE4cHg7Ym94LXNoYWRvdzowIDZweCAxOHB4IHJnYmEoMTk2LDExMCwxMzQsLjE2KX0nCmlmIG9sZCBpbiBzOgogICAgcyA9IHMucmVwbGFjZShvbGQsIG5ldykKICAgIHByaW50KCdwYXRjaGVkJykKZWxpZiBuZXcgaW4gczoKICAgIHByaW50KCdhbHJlYWR5JykKZWxzZToKICAgIHByaW50KCdQQVRURVJOIE1JU1NJTkcnKQppby5vcGVuKHAsICd3JywgZW5jb2Rpbmc9J3V0Zi04Jykud3JpdGUocykKcHJpbnQoJ2hpbnRsaW5lJywgJ9mD2YTZhdipINin2YTYs9ixINmE2YTYqtis2LHYqNipJyBpbiBzKQo=' | base64 -d > /tmp/h.py
+          python3 /tmp/h.py
+          grep -o '\.hint{[^}]*}' index.html | head -3
+          git config user.name bot
+          git config user.email bot@example.com
+          git add -A
+          git commit -m hint || true
+          git push
